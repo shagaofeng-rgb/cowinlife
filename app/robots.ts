@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/'],
     },
-    sitemap: 'https://cowinlife.com/sitemap.xml',
+    sitemap: ['https://cowinlife.com/sitemap.xml', "https://cowinlife.com/industry-news-map.xml"],
     host: 'https://cowinlife.com',
   };
 }
