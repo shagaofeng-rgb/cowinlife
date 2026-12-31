@@ -6,7 +6,16 @@ import { getInteriorContent } from '@/lib/interior-content';
 import { getPublicSeoOverride } from '@/lib/public-seo';
 import { brandText } from '@/lib/optimize-page';
 type Props = { params: Promise<{ slug?: string[] }> };
-export const revalidate = 300;
+// Pages and editorial additions ship with the deployment. The SEO editor
+// already expires both the public SEO tag and the affected URL on save.
+export const revalidate = 86400;
+export function generateStaticParams() {
+  return [
+    { slug: [] },
+    ...['product.html', 'news.html', 'about-us.html', 'contact-us.html', 'expandable-container-house.html']
+      .map(name => ({ slug: [name] })),
+  ];
+}
 export const dynamic = 'force-static';
 export async function generateMetadata({ params }: Props) {
   const { slug = [] } = await params;
